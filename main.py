@@ -1,13 +1,12 @@
-import json
-from pathlib import Path
-
-def load_persona():
-    config_path = Path("config/persona.json")
-    if config_path.exists():
-        return json.loads(config_path.read_text())
-    return {}
+from src.scheduler.runner import ContentScheduler
 
 if __name__ == "__main__":
-    persona = load_persona()
-    print(f"Initializing AI Persona Engine for: {persona.get('name', 'Unknown')}...")
-    print("Core system framework ready. Implement adapters and execution loops in src/.")
+    print("=== AI Persona & Social Media Automation Engine ===")
+    scheduler = ContentScheduler()
+    
+    # Run a test content generation job immediately
+    sample_topic = "Why building in public with AI agents changes everything for solopreneurs."
+    result = scheduler.job_generate_daily_content(sample_topic, platform="threads")
+    
+    print("\nPipeline Test Completed Successfully!")
+    print("Result Summary:", result)
